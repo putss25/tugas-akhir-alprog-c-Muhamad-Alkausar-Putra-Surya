@@ -1,0 +1,5 @@
+# Abaikan file hasil kompilasi dan folder build (sesuai ketentuan repositori)
+*.exe
+*.out
+*.o
+build/
