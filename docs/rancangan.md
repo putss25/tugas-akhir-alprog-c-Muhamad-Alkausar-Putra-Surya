@@ -39,20 +39,20 @@ Daftar pilihan kategori (dipilih menggunakan nomor agar seragam dan bebas salah 
 
 ## 3. Alur Program (*Flowchart* dan *Pseudocode*)
 
-### *Flowchart* Alur Utama
+### *Flowchart* Alur Utama (Mencakup Semua Menu)
 ```mermaid
 flowchart TD
-    A(["Mulai"]) --> B["Inisialisasi anggaran = 2000000<br/>dan 6 data contoh"]
-    B --> C["Tampilkan Menu Utama (1-7)"]
-    C --> D{"Baca pilihan menu"}
-    D -->|"1"| E["tambahPengeluaran()"]
-    D -->|"2"| F["tampilkanPengeluaran()"]
-    D -->|"3"| G["tampilkanRekapAnggaran()"]
-    D -->|"4"| H["ubahAnggaran()"]
-    D -->|"5"| I["urutkanNominalTerbesar()"]
-    D -->|"6"| J["cariBerdasarkanKategori()"]
-    D -->|"7"| K(["Selesai / Keluar"])
-    D -->|"Selain 1-7"| L["Tampilkan pesan menu tidak valid"]
+    A(["Mulai"]) --> B["Siapkan anggaran awal & 6 data contoh"]
+    B --> C["Tampilkan Menu (1-7) & Input Pilihan"]
+    C --> D{"Pilihan?"}
+    D -->|"1"| E["Tambah Pengeluaran<br/>(cek penuh, pilih kategori, cek nominal > 0)"]
+    D -->|"2"| F["Tampilkan Daftar Pengeluaran"]
+    D -->|"3"| G["Hitung Total & Sisa Anggaran"]
+    D -->|"4"| H["Ubah Anggaran Bulanan"]
+    D -->|"5"| I["Urutkan Terbesar (Selection Sort)"]
+    D -->|"6"| J["Cari Kategori (Linear Search)"]
+    D -->|"Selain 1-7"| L["Tampilkan 'Pilihan salah'"]
+    D -->|"7"| K(["Selesai"])
     E --> C
     F --> C
     G --> C
@@ -60,6 +60,39 @@ flowchart TD
     I --> C
     J --> C
     L --> C
+```
+
+### *Flowchart* Selection Sort (Sederhana)
+```mermaid
+flowchart TD
+    S1(["Mulai"]) --> S2{"Data kosong?"}
+    S2 -->|"Ya"| S3["Tampilkan 'Data masih kosong'"]
+    S3 --> S7(["Selesai"])
+    S2 -->|"Tidak"| S4["Ambil posisi awal (i = 0)"]
+    S4 --> S5["Cari nominal paling besar di sisa data"]
+    S5 --> S6["Tukar ke posisi depan (i), lanjut i++"]
+    S6 --> S8{"Sudah sampai data terakhir?"}
+    S8 -->|"Belum"| S5
+    S8 -->|"Sudah"| S9["Tampilkan hasil terurut"]
+    S9 --> S7
+```
+
+### *Flowchart* Linear Search (Sederhana)
+```mermaid
+flowchart TD
+    L1(["Mulai"]) --> L2{"Data kosong?"}
+    L2 -->|"Ya"| L3["Tampilkan 'Data masih kosong'"]
+    L3 --> L8(["Selesai"])
+    L2 -->|"Tidak"| L4["Pilih kategori yang dicari (1-4)"]
+    L4 --> L5["Cek data satu per satu dari awal"]
+    L5 --> L6{"Kategori cocok?"}
+    L6 -->|"Ya"| L7["Tampilkan data & tambah ke subtotal"]
+    L6 -->|"Tidak"| L9["Lanjut ke data berikutnya"]
+    L7 --> L9
+    L9 --> L10{"Masih ada data?"}
+    L10 -->|"Ya"| L5
+    L10 -->|"Tidak"| L11["Tampilkan total ditemukan & subtotal"]
+    L11 --> L8
 ```
 
 ### *Pseudocode* Menu Utama dan Algoritma Inti

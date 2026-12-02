@@ -1,8 +1,8 @@
 # Sistem Pengelolaan Pengeluaran Mahasiswa
 
-- **Nama Lengkap:** [Isi Nama Lengkap Kamu]
-- **Kelas:** [Isi Kelas Kamu]
-- **Mata Kuliah:** Algoritma dan Pemrograman C
+- **Nama Lengkap:** Muhamad Alkausar Putra Surya
+- **Kelas:** MKB 1A
+- **Mata Kuliah:** Algoritma dan Pemrograman (C)
 
 ## Ringkasan Masalah dan Solusi
 Mahasiswa dengan anggaran bulanan tetap (misal Rp2.000.000/bulan) yang ingin menabung sering kali kecolongan oleh pengeluaran kecil harian dan mingguan yang tidak tercatat, sehingga di akhir bulan tabungan berkurang dan riwayat pemakaian uang terlupakan.
