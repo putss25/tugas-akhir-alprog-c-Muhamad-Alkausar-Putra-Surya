@@ -24,23 +24,19 @@ void inisialisasiDataContoh(struct pengeluaran data[], int *jumlah) {
     strcpy(data[1].kategori, "Transport");
     data[1].nominal = 15000;
 
-    strcpy(data[2].nama, "Kopi Susu");
-    strcpy(data[2].kategori, "Jajan");
-    data[2].nominal = 22000;
+    strcpy(data[2].nama, "Sabun dan Deterjen");
+    strcpy(data[2].kategori, "Kebutuhan");
+    data[2].nominal = 45000;
 
-    strcpy(data[3].nama, "Sabun dan Deterjen");
-    strcpy(data[3].kategori, "Kebutuhan");
-    data[3].nominal = 45000;
+    strcpy(data[3].nama, "Makan Siang Warteg");
+    strcpy(data[3].kategori, "Makan");
+    data[3].nominal = 14000;
 
-    strcpy(data[4].nama, "Makan Siang Warteg");
-    strcpy(data[4].kategori, "Makan");
-    data[4].nominal = 14000;
+    strcpy(data[4].nama, "Isi Bensin Motor");
+    strcpy(data[4].kategori, "Transport");
+    data[4].nominal = 30000;
 
-    strcpy(data[5].nama, "Isi Bensin Motor");
-    strcpy(data[5].kategori, "Transport");
-    data[5].nominal = 30000;
-
-    *jumlah = 6;
+    *jumlah = 5;
 }
 
 void tampilkanPengeluaran(const struct pengeluaran data[], int jumlah) {
@@ -233,7 +229,21 @@ int main(void) {
     int jumlah = 0;
     int anggaran = 2000000;
     int pilihan = 0;
-    inisialisasiDataContoh(data, &jumlah);
+    int muatContoh = -1;
+
+    while (1) {
+        printf("Muat 5 data contoh awal? (1 = Ya, 0 = Mulai kosong): ");
+        if (scanf("%d", &muatContoh) != 1 || (muatContoh != 0 && muatContoh != 1)) {
+            printf("Input tidak valid! Masukkan 1 atau 0.\n");
+            bersihkanBuffer();
+        } else {
+            bersihkanBuffer();
+            break;
+        }
+    }
+    if (muatContoh == 1) {
+        inisialisasiDataContoh(data, &jumlah);
+    }
 
     do {
         printf("\n=== PENGELOLAAN PENGELUARAN MAHASISWA ===\n");

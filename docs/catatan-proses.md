@@ -25,3 +25,18 @@
 - **Perubahan / hasil yang dibuat:**
   - Program [src/main.c](../src/main.c) berhasil dikompilasi menggunakan `gcc -Wall -Wextra` tanpa error/warning dan seluruh menu `1–7` berjalan sesuai rancangan.
   - Menambahkan `output/` ke `.gitignore` agar hasil build VS Code tidak ikut terunggah ke GitHub.
+
+---
+
+## Entri 3 — Tahap 3: Pengujian, Penyempurnaan Validasi, dan Dokumentasi Akhir
+- **Tanggal / Tahap:** 2 Desember 2026 / Tahap 3 (Hasil Akhir)
+- **Pekerjaan yang dilakukan:**
+  - Menambahkan opsi di awal program untuk memilih memuat 5 data contoh (`1`) atau memulai dalam keadaan kosong (`0`), serta menyisakan kategori `Jajan` kosong pada data contoh awal agar skenario data kosong dan pencarian tidak ditemukan dapat diuji langsung.
+  - Menjalankan 7 skenario pengujian di terminal dan mendokumentasikannya di [pengujian.md](pengujian.md).
+  - Menyusun [laporan.md](laporan.md), [penggunaan-ai.md](penggunaan-ai.md), dan melengkapi [README.md](../README.md).
+- **Kendala atau keputusan:**
+  - **Kendala:** Sebelumnya, 6 data contoh selalu dimuat otomatis dan seluruh 4 kategori terisi, sehingga skenario uji kondisi data kosong dan pencarian tidak ditemukan tidak dapat diuji langsung tanpa mengubah kode.
+  - **Keputusan:** Mengubah `inisialisasiDataContoh()` menjadi 5 data contoh (tanpa kategori `Jajan`) serta menambahkan pilihan `1`/`0` di awal `main()`.
+- **Perubahan / hasil yang dibuat:**
+  - Seluruh 7 kasus uji pada [pengujian.md](pengujian.md) berstatus **Berhasil** tanpa error/warning saat dikompilasi ulang.
+  - Seluruh dokumen repositori siap untuk tahap perekaman video presentasi.
