@@ -39,6 +39,9 @@ Daftar pilihan kategori (dipilih menggunakan nomor agar seragam dan bebas salah 
 
 ## 3. Alur Program (*Flowchart* dan *Pseudocode*)
 
+### *Flowchart* Lengkap Program (draw.io)
+![Flowchart Sistem Pencatatan Pengeluaran Mahasiswa](flowchart.png)
+
 ### *Flowchart* Alur Utama (Mencakup Semua Menu)
 ```mermaid
 flowchart TD

@@ -8,7 +8,7 @@ struct pengeluaran {
     char kategori[20];
     int nominal;
 };
-
+    
 void bersihkanBuffer(void) {
     int c;
     while ((c = getchar()) != '\n' && c != EOF) {
