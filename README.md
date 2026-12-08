@@ -66,7 +66,7 @@ Seluruh implementasi program berada di [src/main.c](src/main.c):
 
 ## Video Presentasi
 
-- **Link Video (Maks. 3 Menit):** `[Belum diisi — tempel tautan YouTube Unlisted / Google Drive di sini setelah video diunggah]`
+- **Link Video (Maks. 3 Menit):** https://www.youtube.com/watch?v=DZ39oUGuIfM
 
 ---
 
