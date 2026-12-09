@@ -6,7 +6,7 @@ Program menggunakan `MAX_DATA = 50` (memenuhi syarat minimal 20 data) dan anggar
 ```c
 #define MAX_DATA 50
 
-struct Pengeluaran {
+struct pengeluaran {
     char nama[50];
     char kategori[20];
     int nominal;
@@ -26,76 +26,167 @@ Daftar pilihan kategori (dipilih menggunakan nomor agar seragam dan bebas salah 
 | No. | Nama Fungsi | Tanggung Jawab |
 | :--- | :--- | :--- |
 | 1 | `bersihkanBuffer()` | Membersihkan sisa karakter newline (`\n`) atau input tidak valid di `stdin` agar tidak mengganggu pembacaan input berikutnya. |
-| 2 | `inisialisasiDataContoh(struct Pengeluaran data[], int *jumlah)` | Mengisi 5 data pengeluaran contoh awal untuk demonstrasi program. |
+| 2 | `inisialisasiDataContoh(struct pengeluaran data[], int *jumlah)` | Mengisi 5 data pengeluaran contoh awal untuk demonstrasi program. |
 | 3 | `pilihKategori(char tujuan[])` | Menampilkan 4 pilihan kategori bernomor, memvalidasi pilihan `1..4`, lalu menyalin nama kategori ke `tujuan`. |
-| 4 | `tambahPengeluaran(struct Pengeluaran data[], int *jumlah)` | Memvalidasi kapasitas array (`< MAX_DATA`), membaca `nama`, memilih `kategori`, memvalidasi `nominal > 0`, lalu menyimpan ke array. |
-| 5 | `tampilkanPengeluaran(const struct Pengeluaran data[], int jumlah)` | Menampilkan seluruh data dalam format tabel; menampilkan pesan jika data masih kosong (`jumlah == 0`). |
-| 6 | `tampilkanRekapAnggaran(const struct Pengeluaran data[], int jumlah, int anggaran)` | Menghitung total pengeluaran, sisa anggaran (`anggaran - total`), serta status (`Aman` atau `Melebihi Anggaran`). |
+| 4 | `tambahPengeluaran(struct pengeluaran data[], int *jumlah)` | Memvalidasi kapasitas array (`< MAX_DATA`), membaca `nama`, memilih `kategori`, memvalidasi `nominal > 0`, lalu menyimpan ke array. |
+| 5 | `tampilkanPengeluaran(const struct pengeluaran data[], int jumlah)` | Menampilkan seluruh data dalam format tabel; menampilkan pesan jika data masih kosong (`jumlah == 0`). |
+| 6 | `tampilkanRekapAnggaran(const struct pengeluaran data[], int jumlah, int anggaran)` | Menghitung total pengeluaran, sisa anggaran (`anggaran - total`), serta status (`Aman` atau `Melebihi Anggaran`). |
 | 7 | `ubahAnggaran(int *anggaran)` | Memperbarui nilai anggaran bulanan dengan validasi `nominal > 0`. |
-| 8 | `urutkanNominalTerbesar(struct Pengeluaran data[], int jumlah)` | Mengurutkan data berdasarkan `nominal` dari terbesar ke terkecil (*descending*) menggunakan *Selection Sort*, lalu menampilkan hasilnya. |
-| 9 | `cariBerdasarkanKategori(const struct Pengeluaran data[], int jumlah)` | Meminta pengguna memilih kategori (nomor `1..4`), mencari semua data yang cocok menggunakan *Linear Search*, lalu menampilkan daftar beserta subtotalnya. |
+| 8 | `urutkanNominalTerbesar(struct pengeluaran data[], int jumlah)` | Mengurutkan data berdasarkan `nominal` dari terbesar ke terkecil (*descending*) menggunakan *Selection Sort*, lalu menampilkan hasilnya. |
+| 9 | `cariBerdasarkanKategori(const struct pengeluaran data[], int jumlah)` | Meminta pengguna memilih kategori (nomor `1..4`), mencari semua data yang cocok menggunakan *Linear Search*, lalu menampilkan daftar beserta subtotalnya. |
 
 ---
 
-## 3. Alur Program (*Flowchart*)
+## 3. Pseudocode Program
 
-### *Flowchart* Lengkap Program (draw.io)
-![Flowchart Sistem Pencatatan Pengeluaran Mahasiswa](flowchart.png)
+### Menu Utama
+```text
+PROGRAM PengelolaanPengeluaran
+DEKLARASI
+    data[MAX_DATA] : array of pengeluaran
+    jumlah : integer <- 0
+    anggaran : integer <- 2000000
+    pilihanMuat : integer
+    pilihan : integer
 
-### *Flowchart* Alur Utama (Mencakup Semua Menu)
-```mermaid
-flowchart TD
-    A(["Mulai"]) --> B["Siapkan anggaran awal & 5 data contoh"]
-    B --> C["Tampilkan Menu (1-7) & Input Pilihan"]
-    C --> D{"Pilihan?"}
-    D -->|"1"| E["Tambah Pengeluaran<br/>(cek penuh, pilih kategori, cek nominal > 0)"]
-    D -->|"2"| F["Tampilkan Daftar Pengeluaran"]
-    D -->|"3"| G["Hitung Total & Sisa Anggaran"]
-    D -->|"4"| H["Ubah Anggaran Bulanan"]
-    D -->|"5"| I["Urutkan Terbesar (Selection Sort)"]
-    D -->|"6"| J["Cari Kategori (Linear Search)"]
-    D -->|"Selain 1-7"| L["Tampilkan 'Pilihan salah'"]
-    D -->|"7"| K(["Selesai"])
-    E --> C
-    F --> C
-    G --> C
-    H --> C
-    I --> C
-    J --> C
-    L --> C
+ALGORITMA
+    ULANGI
+        Tampilkan pilihan:
+            1. Muat 5 data contoh
+            0. Mulai tanpa data
+        Baca pilihanMuat
+        Bersihkan sisa input
+        JIKA input bukan angka ATAU pilihanMuat bukan 0 dan bukan 1
+            Tampilkan "Input tidak valid"
+    SELAMA pilihanMuat bukan 0 dan bukan 1
+
+    JIKA pilihanMuat = 1
+        Panggil inisialisasiDataContoh(data, jumlah)
+
+    ULANGI
+        Tampilkan menu 1 sampai 7 dan jumlah data
+        Baca pilihan
+
+        JIKA input bukan angka
+            Tampilkan "Input harus berupa angka!"
+            Bersihkan sisa input
+            pilihan <- 0
+            LANJUTKAN ke menu
+
+        Bersihkan sisa input
+        JIKA pilihan = 1
+            Panggil tambahPengeluaran(data, jumlah)
+        SELAIN JIKA pilihan = 2
+            Panggil tampilkanPengeluaran(data, jumlah)
+        SELAIN JIKA pilihan = 3
+            Panggil tampilkanRekapAnggaran(data, jumlah, anggaran)
+        SELAIN JIKA pilihan = 4
+            Panggil ubahAnggaran(anggaran)
+        SELAIN JIKA pilihan = 5
+            Panggil urutkanNominalTerbesar(data, jumlah)
+        SELAIN JIKA pilihan = 6
+            Panggil cariBerdasarkanKategori(data, jumlah)
+        SELAIN JIKA pilihan = 7
+            Tampilkan "Terima kasih! Program selesai."
+        SELAIN ITU
+            Tampilkan "Pilihan tidak valid! Masukkan angka 1-7."
+    SELAMA pilihan bukan 7
+SELESAI
 ```
 
-### *Flowchart* Selection Sort (Sederhana)
-```mermaid
-flowchart TD
-    S1(["Mulai"]) --> S2{"Data kosong?"}
-    S2 -->|"Ya"| S3["Tampilkan 'Data masih kosong'"]
-    S3 --> S7(["Selesai"])
-    S2 -->|"Tidak"| S4["Ambil posisi awal (i = 0)"]
-    S4 --> S5["Cari nominal paling besar di sisa data"]
-    S5 --> S6["Tukar ke posisi depan (i), lanjut i++"]
-    S6 --> S8{"Sudah sampai data terakhir?"}
-    S8 -->|"Belum"| S5
-    S8 -->|"Sudah"| S9["Tampilkan hasil terurut"]
-    S9 --> S7
+### Tambah Pengeluaran dan Pilih Kategori
+```text
+PROSEDUR tambahPengeluaran(data, jumlah)
+    JIKA jumlah >= MAX_DATA
+        Tampilkan "Kapasitas penuh"
+        KEMBALI
+
+    ULANGI
+        Baca nama pengeluaran
+        JIKA nama kosong
+            Tampilkan "Nama tidak boleh kosong!"
+    SELAMA nama kosong
+
+    Panggil pilihKategori(kategori)
+
+    ULANGI
+        Baca nominal
+        Bersihkan sisa input
+        JIKA input bukan angka ATAU nominal <= 0
+            Tampilkan "Nominal harus berupa angka lebih dari 0!"
+    SELAMA input tidak valid
+
+    Simpan nama, kategori, dan nominal ke data[jumlah]
+    jumlah <- jumlah + 1
+    Tampilkan "Pengeluaran berhasil ditambahkan!"
+SELESAI
+
+PROSEDUR pilihKategori(kategori)
+    ULANGI
+        Tampilkan pilihan kategori 1 sampai 4
+        Baca pilihan kategori
+        Bersihkan sisa input
+        JIKA pilihan bukan angka ATAU di luar 1-4
+            Tampilkan pesan kategori tidak valid
+    SELAMA pilihan kategori tidak valid
+
+    Simpan nama kategori yang dipilih ke kategori
+SELESAI
 ```
 
-### *Flowchart* Linear Search (Sederhana)
-```mermaid
-flowchart TD
-    L1(["Mulai"]) --> L2{"Data kosong?"}
-    L2 -->|"Ya"| L3["Tampilkan 'Data masih kosong'"]
-    L3 --> L8(["Selesai"])
-    L2 -->|"Tidak"| L4["Pilih kategori yang dicari (1-4)"]
-    L4 --> L5["Cek data satu per satu dari awal"]
-    L5 --> L6{"Kategori cocok?"}
-    L6 -->|"Ya"| L7["Tampilkan data & tambah ke subtotal"]
-    L6 -->|"Tidak"| L9["Lanjut ke data berikutnya"]
-    L7 --> L9
-    L9 --> L10{"Masih ada data?"}
-    L10 -->|"Ya"| L5
-    L10 -->|"Tidak"| L11["Tampilkan total ditemukan & subtotal"]
-    L11 --> L8
+### Ubah Anggaran
+```text
+PROSEDUR ubahAnggaran(anggaran sebagai referensi)
+    ULANGI
+        Baca anggaran baru
+        Bersihkan sisa input
+        JIKA input bukan angka ATAU anggaran baru <= 0
+            Tampilkan "Anggaran harus berupa angka lebih dari 0!"
+    SELAMA input tidak valid
+
+    anggaran <- anggaran baru
+    Tampilkan anggaran baru
+SELESAI
+```
+
+### Selection Sort (*Descending*)
+```text
+JIKA jumlah = 0
+    Tampilkan "Belum ada data pengeluaran untuk diurutkan."
+    KEMBALI
+
+UNTUK i <- 0 SAMPAI jumlah - 2
+    indeksMax <- i
+    UNTUK j <- i + 1 SAMPAI jumlah - 1
+        JIKA data[j].nominal > data[indeksMax].nominal
+            indeksMax <- j
+
+    JIKA indeksMax != i
+        Tukar data[i] dengan data[indeksMax]
+
+Tampilkan data yang sudah terurut
+```
+
+### Linear Search Berdasarkan Kategori
+```text
+JIKA jumlah = 0
+    Tampilkan "Belum ada data pengeluaran untuk dicari."
+    KEMBALI
+
+Panggil pilihKategori(kategoriTarget)
+ketemu <- 0
+subtotal <- 0
+
+UNTUK i <- 0 SAMPAI jumlah - 1
+    JIKA data[i].kategori = kategoriTarget
+        Tampilkan data[i]
+        subtotal <- subtotal + data[i].nominal
+        ketemu <- ketemu + 1
+
+JIKA ketemu = 0
+    Tampilkan "Tidak ada pengeluaran pada kategori tersebut"
+SELAIN ITU
+    Tampilkan jumlah transaksi yang ditemukan dan subtotal
 ```
 
 ---

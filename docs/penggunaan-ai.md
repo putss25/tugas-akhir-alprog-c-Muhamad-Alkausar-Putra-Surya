@@ -8,7 +8,7 @@
 
 ## Pernyataan Penggunaan AI
 
-Saya **menggunakan** AI dalam tugas ini. Bantuan yang saya peroleh adalah **penjelasan konsep dasar bahasa C (seperti fungsi `<string.h>`, pointer `*` pada parameter fungsi, dan penanganan *input buffer* `stdin`), panduan merancang struktur fungsi serta *flowchart* secara bertahap, dan bantuan mencari penyebab kesalahan penulisan sintaks saat *coding***; bagian yang terpengaruh adalah **penyusunan dokumen rancangan/dokumentasi serta struktur fungsi pada [src/main.c](../src/main.c)**; kontribusi saya adalah **menentukan topik masalah nyata, mengambil keputusan desain (pilihan kategori bernomor dan fitur ubah anggaran), mengetik dan menyusun kode secara bertahap, membuat *flowchart* di draw.io, serta menguji dan memahami alur program**; dan cara saya memeriksa hasilnya adalah **dengan mengompilasi program menggunakan `gcc -Wall -Wextra`, menguji langsung setiap menu dan skenario validasi di terminal, serta membaca ulang setiap fungsi agar dapat dijelaskan kembali**.
+Saya **menggunakan** AI dalam tugas ini. Bantuan yang saya peroleh adalah **penjelasan konsep dasar bahasa C (seperti fungsi `<string.h>`, pointer `*` pada parameter fungsi, dan penanganan *input buffer* `stdin`), panduan merancang struktur fungsi dan *flowchart*, penyusunan draf pseudocode yang disesuaikan dengan alur program, serta bantuan mencari penyebab kesalahan sintaks saat *coding***; bagian yang terpengaruh adalah **penyusunan dokumen rancangan/dokumentasi serta struktur fungsi pada [src/main.c](../src/main.c)**; kontribusi saya adalah **menentukan topik masalah nyata, mengambil keputusan desain (pilihan kategori bernomor dan fitur ubah anggaran), mengetik dan menyusun kode secara bertahap, memilih pseudocode sebagai bentuk rancangan, serta menguji dan membaca alur program**; dan cara saya memeriksa hasilnya adalah **dengan mencocokkan pseudocode dengan fungsi-fungsi di [src/main.c](../src/main.c), mengompilasi program menggunakan `gcc -Wall -Wextra`, dan menguji menu serta skenario validasi di terminal**.
 
 ---
 
@@ -26,11 +26,11 @@ Saya **menggunakan** AI dalam tugas ini. Bantuan yang saya peroleh adalah **penj
 - **Bagian yang Diterima / Diubah / Ditolak:** Menerima perapian batas fungsi dan implementasi algoritma, lalu menambahkan opsi awal memuat 5 data contoh (`1 = Ya, 0 = Mulai kosong`) serta menyisakan kategori `Jajan` kosong pada data contoh agar kasus uji data kosong dan pencarian tidak ditemukan dapat dites langsung.
 - **Cara Memeriksa Hasil:** Menjalankan kompilasi `gcc -Wall -Wextra` dan menguji seluruh menu `1–7` termasuk skenario data kosong, data tidak ditemukan, dan pengurutan nominal.
 
-### Interaksi 3 — Penyusunan *Flowchart* Sederhana untuk Rancangan
-- **Pertanyaan / Perintah (*Prompt*):** Meminta rancangan *flowchart* yang sederhana untuk level pemula agar tetap mencakup seluruh fitur dan mudah dibuat ulang di draw.io.
-- **Ringkasan Keluaran AI:** Menyediakan *flowchart* utama menu `1–7` beserta *flowchart* ringkas *Selection Sort* dan *Linear Search* dalam format Mermaid dan panduan simbol draw.io.
-- **Bagian yang Diterima / Diubah / Ditolak:** Menerima versi *flowchart* yang lebih ringkas (menggantikan versi awal yang terlalu rinci) agar sesuai dengan tingkat pemahaman pemula dan mudah dijelaskan pada presentasi.
-- **Cara Memeriksa Hasil:** Memastikan setiap cabang pada *flowchart* cocok dengan alur `switch-case`, *Selection Sort*, dan *Linear Search* yang tertulis di `src/main.c`.
+### Interaksi 3 — Memilih Pseudocode untuk Rancangan
+- **Pertanyaan / Perintah (*Prompt*):** Memeriksa apakah pseudocode dapat digunakan sebagai pengganti *flowchart* sesuai ketentuan tugas dan meminta saran bentuk rancangan yang sesuai dengan program.
+- **Ringkasan Keluaran AI:** Menafsirkan ketentuan Tahap 2 “Pseudocode/flowchart” sebagai pilihan salah satu, lalu menyusun pseudocode untuk menu utama, tambah data, validasi kategori dan anggaran, *Selection Sort*, serta *Linear Search*.
+- **Bagian yang Diterima / Diubah / Ditolak:** Memilih pseudocode saja. Draf awal yang menyebut 6 data contoh dan langsung memuat contoh tidak digunakan karena program saat ini menyediakan 5 data contoh dan pilihan untuk mulai kosong.
+- **Cara Memeriksa Hasil:** Membandingkan langkah pseudocode dengan fungsi di `src/main.c` dan ketentuan pada PDF tugas.
 
 ---
 
