@@ -26,7 +26,7 @@ Daftar pilihan kategori (dipilih menggunakan nomor agar seragam dan bebas salah 
 | No. | Nama Fungsi | Tanggung Jawab |
 | :--- | :--- | :--- |
 | 1 | `bersihkanBuffer()` | Membersihkan sisa karakter newline (`\n`) atau input tidak valid di `stdin` agar tidak mengganggu pembacaan input berikutnya. |
-| 2 | `inisialisasiDataContoh(struct Pengeluaran data[], int *jumlah)` | Mengisi 6 data pengeluaran contoh awal untuk demonstrasi program. |
+| 2 | `inisialisasiDataContoh(struct Pengeluaran data[], int *jumlah)` | Mengisi 5 data pengeluaran contoh awal untuk demonstrasi program. |
 | 3 | `pilihKategori(char tujuan[])` | Menampilkan 4 pilihan kategori bernomor, memvalidasi pilihan `1..4`, lalu menyalin nama kategori ke `tujuan`. |
 | 4 | `tambahPengeluaran(struct Pengeluaran data[], int *jumlah)` | Memvalidasi kapasitas array (`< MAX_DATA`), membaca `nama`, memilih `kategori`, memvalidasi `nominal > 0`, lalu menyimpan ke array. |
 | 5 | `tampilkanPengeluaran(const struct Pengeluaran data[], int jumlah)` | Menampilkan seluruh data dalam format tabel; menampilkan pesan jika data masih kosong (`jumlah == 0`). |
@@ -45,7 +45,7 @@ Daftar pilihan kategori (dipilih menggunakan nomor agar seragam dan bebas salah 
 ### *Flowchart* Alur Utama (Mencakup Semua Menu)
 ```mermaid
 flowchart TD
-    A(["Mulai"]) --> B["Siapkan anggaran awal & 6 data contoh"]
+    A(["Mulai"]) --> B["Siapkan anggaran awal & 5 data contoh"]
     B --> C["Tampilkan Menu (1-7) & Input Pilihan"]
     C --> D{"Pilihan?"}
     D -->|"1"| E["Tambah Pengeluaran<br/>(cek penuh, pilih kategori, cek nominal > 0)"]

@@ -16,8 +16,8 @@
 ## Entri 2 — Tahap 2: Rancangan dan Implementasi Program (`src/main.c`)
 - **Tanggal / Tahap:** 2 Desember 2026 / Tahap 2 (Rancangan dan Progres)
 - **Pekerjaan yang dilakukan:**
-  - Menyusun dokumen [rancangan.md](rancangan.md) berisi `struct pengeluaran`, daftar 9 fungsi di luar `main()`, *flowchart*, dan *pseudocode*.
-  - Membangun [src/main.c](../src/main.c) secara bertahap: menu berulang `1–7`, 6 data contoh awal, tambah data, tampilkan tabel, rekap total & sisa anggaran, ubah anggaran, *Selection Sort* (*descending*), dan *Linear Search* berdasarkan kategori.
+  - Menyusun dokumen [rancangan.md](rancangan.md) berisi `struct pengeluaran`, daftar 9 fungsi di luar `main()`, serta *flowchart*.
+  - Membangun [src/main.c](../src/main.c) secara bertahap: menu berulang `1–7`, 5 data contoh awal, tambah data, tampilkan tabel, rekap total & sisa anggaran, ubah anggaran, *Selection Sort* (*descending*), dan *Linear Search* berdasarkan kategori.
 - **Kendala atau keputusan:**
   - **Kendala 1 (batas fungsi C):** Saat menambahkan beberapa fungsi baru sekaligus ke `src/main.c`, bagian akhir fungsi `tampilkanPengeluaran` sempat tertempel di bawah fungsi lain sehingga fungsi bersarang di dalam fungsi. Diperbaiki dengan memindahkan blok cetak tabel ke dalam tanda `{}` milik `tampilkanPengeluaran` sebelum `pilihKategori` dimulai.
   - **Kendala 2 (input buffer & `&` di `scanf`):** Lupa tanda `&` pada `scanf("%d", &pilihan)` dan sisa karakter *newline* di `stdin` saat berpindah dari `scanf` ke `fgets`. Diperbaiki dengan menambahkan `&` serta memanggil fungsi `bersihkanBuffer()`.
@@ -35,7 +35,7 @@
   - Menjalankan 7 skenario pengujian di terminal dan mendokumentasikannya di [pengujian.md](pengujian.md).
   - Menyusun [laporan.md](laporan.md), [penggunaan-ai.md](penggunaan-ai.md), dan melengkapi [README.md](../README.md).
 - **Kendala atau keputusan:**
-  - **Kendala:** Sebelumnya, 6 data contoh selalu dimuat otomatis dan seluruh 4 kategori terisi, sehingga skenario uji kondisi data kosong dan pencarian tidak ditemukan tidak dapat diuji langsung tanpa mengubah kode.
+  - **Kendala:** Sebelumnya, program selalu memuat 5 data contoh dan kategori `Jajan` sudah terisi, sehingga skenario uji pencarian tidak ditemukan tidak dapat diuji langsung tanpa mengubah kode.
   - **Keputusan:** Mengubah `inisialisasiDataContoh()` menjadi 5 data contoh (tanpa kategori `Jajan`) serta menambahkan pilihan `1`/`0` di awal `main()`.
 - **Perubahan / hasil yang dibuat:**
   - Seluruh 7 kasus uji pada [pengujian.md](pengujian.md) berstatus **Berhasil** tanpa error/warning saat dikompilasi ulang.
