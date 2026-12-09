@@ -37,7 +37,7 @@ Daftar pilihan kategori (dipilih menggunakan nomor agar seragam dan bebas salah 
 
 ---
 
-## 3. Alur Program (*Flowchart* dan *Pseudocode*)
+## 3. Alur Program (*Flowchart*)
 
 ### *Flowchart* Lengkap Program (draw.io)
 ![Flowchart Sistem Pencatatan Pengeluaran Mahasiswa](flowchart.png)
@@ -96,59 +96,6 @@ flowchart TD
     L10 -->|"Ya"| L5
     L10 -->|"Tidak"| L11["Tampilkan total ditemukan & subtotal"]
     L11 --> L8
-```
-
-### *Pseudocode* Menu Utama dan Algoritma Inti
-
-```text
-PROGRAM PengelolaanPengeluaran
-DEKLARASI
-    data[50] : array of struct Pengeluaran
-    jumlah   : integer <- 0
-    anggaran : integer <- 2000000
-    pilihan  : integer
-
-ALGORITMA
-    Panggil inisialisasiDataContoh(data, &jumlah)
-    ULANGI
-        Tampilkan menu 1..7
-        Baca pilihan
-        JIKA pilihan = 1 MAKA tambahPengeluaran(data, &jumlah)
-        JIKA pilihan = 2 MAKA tampilkanPengeluaran(data, jumlah)
-        JIKA pilihan = 3 MAKA tampilkanRekapAnggaran(data, jumlah, anggaran)
-        JIKA pilihan = 4 MAKA ubahAnggaran(&anggaran)
-        JIKA pilihan = 5 MAKA urutkanNominalTerbesar(data, jumlah)
-        JIKA pilihan = 6 MAKA cariBerdasarkanKategori(data, jumlah)
-        JIKA pilihan = 7 MAKA keluar dari perulangan
-        SELAIN ITU tampilkan "Pilihan tidak valid"
-    SELAMA pilihan != 7
-SELESAI
-```
-
-**Pseudocode Selection Sort (*Descending*):**
-```text
-UNTUK i <- 0 SAMPAI jumlah - 2
-    indeksMax <- i
-    UNTUK j <- i + 1 SAMPAI jumlah - 1
-        JIKA data[j].nominal > data[indeksMax].nominal MAKA
-            indeksMax <- j
-    JIKA indeksMax != i MAKA
-        tukar data[i] dengan data[indeksMax]
-```
-
-**Pseudocode Linear Search (berdasarkan `kategori`):**
-```text
-Pilih kategoriTarget (1..4)
-ketemu <- 0, subtotal <- 0
-UNTUK i <- 0 SAMPAI jumlah - 1
-    JIKA strcmp(data[i].kategori, kategoriTarget) == 0 MAKA
-        tampilkan data[i]
-        subtotal <- subtotal + data[i].nominal
-        ketemu <- ketemu + 1
-JIKA ketemu == 0 MAKA
-    tampilkan "Tidak ada pengeluaran pada kategori tersebut"
-SELAIN ITU
-    tampilkan ketemu dan subtotal
 ```
 
 ---
