@@ -56,7 +56,7 @@ Seluruh implementasi program berada di [src/main.c](src/main.c):
 ## Tautan Dokumen Repositori
 
 - [Usulan Masalah](docs/usulan-masalah.md)
-- [Rancangan Program, Kode Non-Final, dan Flowchart](docs/rancangan.md)
+- [Rancangan Program, Kode Non-Final, dan Pseudocode](docs/rancangan.md)
 - [Laporan Akhir](docs/laporan.md)
 - [Dokumentasi Pengujian (7 Kasus Uji)](docs/pengujian.md)
 - [Catatan Proses Pengerjaan (3 Entri)](docs/catatan-proses.md)
