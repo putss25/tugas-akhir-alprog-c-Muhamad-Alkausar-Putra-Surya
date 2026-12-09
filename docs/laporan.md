@@ -76,4 +76,4 @@ Saat dijalankan, pengguna dapat memilih memuat 5 data contoh awal (`1`) atau mul
 ---
 
 ## 5. Ringkasan Hasil Pengujian
-Berdasarkan 7 skenario uji pada [pengujian.md](pengujian.md), seluruh fitur utama dan validasi (kondisi data kosong, tambah data valid, rekap anggaran, pencarian ditemukan, pencarian tidak ditemukan, *Selection Sort* dari urutan acak, input huruf pada menu, dan nominal `<= 0`) berjalan sesuai harapan tanpa *error* atau *warning* saat dikompilasi dengan `gcc -Wall -Wextra`.
+Berdasarkan 10 skenario uji pada [pengujian.md](pengujian.md), seluruh fitur utama dan validasi (kondisi data kosong, tambah data valid, rekap anggaran, pencarian ditemukan dan tidak ditemukan, *Selection Sort*, input tidak valid, kapasitas penuh, dan anggaran tidak valid) berjalan sesuai harapan tanpa *error* atau *warning* saat dikompilasi dengan `gcc -Wall -Wextra`.

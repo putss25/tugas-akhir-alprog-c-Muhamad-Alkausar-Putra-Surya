@@ -3,7 +3,7 @@
 - **Program:** Sistem Pengelolaan Pengeluaran Mahasiswa ([src/main.c](../src/main.c))
 - **Compiler:** `gcc.exe` (MSYS2 UCRT64, versi 16.2.0)
 - **Perintah Kompilasi:** `gcc -Wall -Wextra src/main.c -o program.exe`
-- **Tanggal Pengujian:** 2 Desember 2026
+- **Tanggal Pengujian:** 2 dan 9 Desember 2026
 
 ---
 
