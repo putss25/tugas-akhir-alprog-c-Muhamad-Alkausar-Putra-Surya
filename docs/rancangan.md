@@ -100,6 +100,71 @@ flowchart TD
 
 ---
 
-## 4. Kendala Awal dan Upaya Perbaikan
+## 4. Kode Non-Final Tahap Rancangan
+
+Kode berikut merupakan cuplikan implementasi pada tahap rancangan. Kode ini dibuat sebelum penyempurnaan validasi input, pengolahan rekap anggaran, *Selection Sort*, dan *Linear Search*. Versi final yang sudah lengkap tersedia di [src/main.c](../src/main.c).
+
+```c
+#include <stdio.h>
+
+#define MAX_DATA 50
+
+struct Pengeluaran {
+    char nama[50];
+    char kategori[20];
+    int nominal;
+};
+
+int main(void) {
+    struct Pengeluaran data[MAX_DATA];
+    int jumlah = 0;
+    int pilihan = 0;
+
+    do {
+        printf("\n=== PENGELOLAAN PENGELUARAN MAHASISWA ===\n");
+        printf("1. Tambah Pengeluaran\n");
+        printf("2. Tampilkan Pengeluaran\n");
+        printf("3. Keluar\n");
+        printf("Pilih menu (1-3): ");
+        scanf("%d", &pilihan);
+
+        switch (pilihan) {
+            case 1:
+                if (jumlah >= MAX_DATA) {
+                    printf("Kapasitas penuh.\n");
+                } else {
+                    printf("Nama pengeluaran: ");
+                    scanf("%49s", data[jumlah].nama);
+                    data[jumlah].nominal = 0;
+                    jumlah++;
+                    printf("Data percobaan berhasil disimpan.\n");
+                }
+                break;
+            case 2:
+                if (jumlah == 0) {
+                    printf("Belum ada data pengeluaran.\n");
+                } else {
+                    for (int i = 0; i < jumlah; i++) {
+                        printf("%d. %s\n", i + 1, data[i].nama);
+                    }
+                }
+                break;
+            case 3:
+                printf("Program selesai.\n");
+                break;
+            default:
+                printf("Pilihan tidak valid.\n");
+        }
+    } while (pilihan != 3);
+
+    return 0;
+}
+```
+
+Cuplikan non-final di atas dapat dikompilasi, tetapi belum memuat seluruh fitur final dan belum memiliki validasi input yang lengkap. Setelah tahap rancangan, kode dikembangkan menjadi versi final dengan data contoh, pilihan kategori, validasi `scanf` dan rentang nilai, rekap anggaran, *Selection Sort*, serta *Linear Search*.
+
+---
+
+## 5. Kendala Awal dan Upaya Perbaikan
 - **Kendala:** Dalam bahasa C, mencampur `scanf("%d", ...)` untuk membaca angka dengan `fgets(...)` untuk membaca teks nama pengeluaran sering menyebabkan `fgets` terlewati karena karakter *newline* (`\n`) masih tertinggal di *input buffer*. Selain itu, jika pengguna tidak sengaja memasukkan huruf pada menu angka, `scanf` bisa masuk ke *infinite loop*.
 - **Upaya Perbaikan:** Membuat fungsi pembantu `bersihkanBuffer()` untuk mengosongkan sisa karakter di `stdin` sampai `\n` atau `EOF`, serta selalu memeriksa nilai kembalian `scanf("%d", ...) == 1` sebelum memproses angka.
